@@ -1,0 +1,31 @@
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Center for Open Neuroscience"
+SPDX-License-Identifier = "MIT"
+
+# The DANDI Validations logo, copied unchanged from https://github.com/dandi-validations/dandi-validations
+# (branding/), where it shows the DANDI logo of https://github.com/dandi/artwork under that project's lens
+# and badge. The last block that matches a file is the one that applies.
+[[annotations]]
+path = "src/assets/dandi-validations-logo.svg"
+precedence = "aggregate"
+SPDX-FileCopyrightText = ["2018 Kitware", "2026 Cody Baker"]
+SPDX-License-Identifier = "CC-BY-3.0 AND MIT"
+
+# Site icons for the links out of a Dandiset's page: the DANDI Archive's favicon, from
+# https://github.com/dandi/dandi-archive (web/public/favicon.ico), and Neurosift's logo, from
+# https://github.com/flatironinstitute/neurosift (public/neurosift-logo.png), each saved as a 32px PNG.
+[[annotations]]
+path = "src/assets/dandi-icon.png"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "DANDI Archive contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "src/assets/neurosift-icon.png"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Neurosift contributors"
+SPDX-License-Identifier = "Apache-2.0"

@@ -1,0 +1,91 @@
+// Where the dashboard reads from, and what it links to. Everything is a public file on a branch of a
+// repository of the dandi-validations organization, served by raw.githubusercontent.com, which
+// allows any origin to read it.
+
+export const ORGANIZATION = "dandi-validations";
+export const RECORDS_REPOSITORY = "dandi-validations-records";
+const RAW = "https://raw.githubusercontent.com";
+const GITHUB = "https://github.com";
+
+/** One row per capsule tag, on the records' `summary` branch, which every collection replaces. */
+export const SUMMARY_URL = `${RAW}/${ORGANIZATION}/${RECORDS_REPOSITORY}/summary/summary.tsv`;
+
+/** The files every capsule tag's branch of the records holds. */
+export type RecordsFile = "capsules.tsv" | "common_issues.tsv" | "capsule_issues.jsonl";
+
+const TAG = /^[A-Za-z0-9_.+-]+$/;
+const DANDISET = /^\d{6}$/;
+
+/** Whether a string can name a branch of the records (and so be put in a URL as one). */
+export function isCapsuleTag(value: string): boolean {
+  return TAG.test(value) && !value.includes("..");
+}
+
+/** Whether a string is a six-digit Dandiset identifier. */
+export function isDandisetId(value: string): boolean {
+  return DANDISET.test(value);
+}
+
+function checkTag(tag: string): void {
+  if (!isCapsuleTag(tag)) throw new Error(`Not a capsule tag: ${tag}`);
+}
+
+function checkDandiset(dandisetId: string): void {
+  if (!isDandisetId(dandisetId)) throw new Error(`Not a Dandiset: ${dandisetId}`);
+}
+
+export function recordsFileUrl(tag: string, file: RecordsFile): string {
+  checkTag(tag);
+  return `${RAW}/${ORGANIZATION}/${RECORDS_REPOSITORY}/${tag}/${file}`;
+}
+
+/** A capsule's results, on its branch of its Dandiset's repository. */
+export function resultsUrl(dandisetId: string, tag: string): string {
+  checkTag(tag);
+  checkDandiset(dandisetId);
+  return `${RAW}/${ORGANIZATION}/${dandisetId}/${tag}/derivatives/validation.jsonl`;
+}
+
+/** The same results in GitHub's file view, for a person to read. */
+export function resultsPageUrl(dandisetId: string, tag: string): string {
+  checkTag(tag);
+  checkDandiset(dandisetId);
+  return `${GITHUB}/${ORGANIZATION}/${dandisetId}/blob/${tag}/derivatives/validation.jsonl`;
+}
+
+export function recordsBranchUrl(tag: string): string {
+  checkTag(tag);
+  return `${GITHUB}/${ORGANIZATION}/${RECORDS_REPOSITORY}/tree/${tag}`;
+}
+
+/** The capsule itself on GitHub: its code, logs and results. */
+export function capsuleUrl(dandisetId: string, tag: string): string {
+  checkTag(tag);
+  checkDandiset(dandisetId);
+  return `${GITHUB}/${ORGANIZATION}/${dandisetId}/tree/${tag}`;
+}
+
+export function archiveUrl(dandisetId: string, version = "draft"): string {
+  checkDandiset(dandisetId);
+  return `https://dandiarchive.org/dandiset/${dandisetId}/${encodeURIComponent(version)}`;
+}
+
+const BLOB = /^https:\/\/dandiarchive\.s3\.amazonaws\.com\/blobs\/[0-9a-f/-]+$/;
+
+/** Opens an NWB file in Neurosift, straight from its blob on the archive's bucket. */
+export function neurosiftUrl(blobUrl: string, dandisetId: string, version = "draft"): string | null {
+  if (!BLOB.test(blobUrl) || !isDandisetId(dandisetId)) return null;
+  const params = new URLSearchParams({
+    url: blobUrl,
+    dandisetId,
+    dandisetVersion: version,
+  });
+  return `https://neurosift.app/nwb?${params.toString()}`;
+}
+
+/** The Dandiset's page on Neurosift, at the given version. */
+export function neurosiftDandisetUrl(dandisetId: string, version = "draft"): string {
+  checkDandiset(dandisetId);
+  const params = new URLSearchParams({ dandisetVersion: version });
+  return `https://neurosift.app/dandiset/${dandisetId}?${params.toString()}`;
+}
