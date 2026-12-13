@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+#### 🚀 Enhancement
+
+- Moved the capsule tag's tool versions, each linking to its GitHub repository, to the top of the page, with a dropdown to pick another tag ([#4](https://github.com/dandi-validations/dandi-validations-dashboard/pull/4))
+
 ## 0.1.1
 
 #### 🐛 Bug Fix
