@@ -23,3 +23,4 @@ What the page draws from them is therefore the real rendering of real-shaped rec
 The Chromatic snapshots use these injections to capture each state deterministically.
 
 Add a row here for every injection the dashboard grows, and read the `visual-snapshots` skill under `.claude/skills/` before adding one.
+This line was added by a pull request from a fork that tests the Chromatic upload; it is not meant to merge.
